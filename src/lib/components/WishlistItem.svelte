@@ -61,7 +61,13 @@
                     >Undibs</Button
                 >
             {:else if item.receivedBy}
-                <Button variant="outline" size="sm" disabled>Dibs!</Button>
+                {#await api.user({ userId: item.receivedBy }).get()}
+                    <Button variant="outline" size="sm" disabled>Dibs!</Button>
+                {:then res}
+                    <Button variant="outline" size="sm" disabled
+                        >Dibsed by {res.data?.name?.split(" ")[0]}</Button
+                    >
+                {/await}
             {:else if item.receivedBy === null}
                 <Button size="sm" onclick={dibsGift}>Dibs!</Button>
             {/if}
