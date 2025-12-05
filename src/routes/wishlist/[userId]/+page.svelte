@@ -11,7 +11,7 @@
     import { Skeleton } from "$lib/components/ui/skeleton";
     import * as Avatar from "$lib/components/ui/avatar/index.js";
 
-    const { api } = treaty<API>(`http://${page.url.host}`, {
+    const { api } = treaty<API>(`https://${page.url.host}`, {
         fetch: {
             credentials: "include",
         },
