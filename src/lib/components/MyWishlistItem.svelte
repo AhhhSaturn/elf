@@ -5,7 +5,7 @@
     import type { API } from "../../routes/api/[...slugs]/+server";
     import { page } from "$app/state";
 
-    const { api } = treaty<API>(`https://${page.url.host}`, {
+    const { api } = treaty<API>(page.url.origin, {
         fetch: {
             credentials: "include",
         },

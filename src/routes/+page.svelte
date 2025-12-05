@@ -1,9 +1,9 @@
 <script lang="ts">
     import { SignIn } from "@auth/sveltekit/components";
-    import * as Card from "$lib/components/ui/card";
     import MyWishlist from "$lib/components/MyWishlist.svelte";
     import * as Tabs from "$lib/components/ui/tabs";
     import Wishlists from "$lib/components/Wishlists.svelte";
+    import { page } from "$app/state";
 
     const {
         data,

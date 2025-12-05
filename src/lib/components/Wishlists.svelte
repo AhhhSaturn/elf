@@ -13,7 +13,7 @@
         user: string;
     } = $props();
 
-    const { api } = treaty<API>(`https://${page.url.host}`, {
+    const { api } = treaty<API>(page.url.origin, {
         fetch: {
             credentials: "include",
         },
