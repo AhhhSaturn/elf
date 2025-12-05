@@ -7,9 +7,7 @@ services:
       POSTGRES_PASSWORD: postgres
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - type: bind
-        source: ./drizzle/schema.sql
-        target: /docker-entrypoint-initdb.d/schema.sql
+      - ./drizzle/schema.sql:/docker-entrypoint-initdb.d/schema.sql
   elf:
     build: .
     ports:
