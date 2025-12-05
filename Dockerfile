@@ -14,6 +14,8 @@ FROM base AS build
 COPY --from=install /temp/dev/node_modules node_modules
 COPY . .
 
+ENV DATABASE_URL=postgresql://postgres:postgres@postgres:5432/postgres
+
 RUN bun run build
 
 FROM oven/bun
