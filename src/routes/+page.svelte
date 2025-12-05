@@ -3,7 +3,6 @@
     import MyWishlist from "$lib/components/MyWishlist.svelte";
     import * as Tabs from "$lib/components/ui/tabs";
     import Wishlists from "$lib/components/Wishlists.svelte";
-    import { page } from "$app/state";
 
     const {
         data,
