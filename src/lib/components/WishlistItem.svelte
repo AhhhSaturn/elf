@@ -55,7 +55,9 @@ const unDibsGift = async () => {
             <p>{item.name}</p>
             <Card.Description>
             {#if item.description?.startsWith('https://')}
-                <a href={item.description} class="px-0! {buttonVariants({ variant: "link" })}">{item.description}</a>
+                <a href={item.description} class="px-0! {buttonVariants({ variant: "link" })}">
+                    {item.description.split('/').splice(0,3).join('/')}
+                </a>
             {:else}
                 {item.description}
             {/if}
