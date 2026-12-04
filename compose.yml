@@ -8,6 +8,14 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
       - ./drizzle/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+  drizzle:
+    image: ghcr.io/drizzle-team/gateway:latest
+    restart: always
+    environment:
+      PORT: 4983
+      MASTERPASS: ${MASTERPASS}
+      volumes:
+        - drizzle:/app
   elf:
     build: .
     environment:
