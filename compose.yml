@@ -14,8 +14,8 @@ services:
     environment:
       PORT: 4983
       MASTERPASS: ${MASTERPASS}
-      volumes:
-        - drizzle:/app
+    volumes:
+      - drizzle:/app
   elf:
     build: .
     environment:
